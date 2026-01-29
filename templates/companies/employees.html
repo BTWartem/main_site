@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Наша команда{% endblock %}
+
+{% block content %}
+<h1>Наша команда</h1>
+
+{% if employees %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+    {% for employee in employees %}
+    <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; transition: all 0.3s ease;">
+        <div style="width: 150px; height: 150px; margin: 0 auto 20px; overflow: hidden; border-radius: 50%; border: 5px solid #f5f7fa;">
+            {% if employee.photo %}
+                <img src="{{ employee.photo.url }}"
+                     alt="{{ employee.name }}"
+                     style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; font-weight: bold;">
+                    {{ employee.name|first }}
+                </div>
+            {% endif %}
+        </div>
+
+        <h3 style="margin: 10px 0 5px; color: #333; font-size: 18px;">{{ employee.name }}</h3>
+
+        {% if employee.position %}
+        <p style="color: #667eea; font-size: 16px; font-weight: 500; margin: 5px 0 15px;">
+            {{ employee.position }}
+        </p>
+        {% endif %}
+
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0;">
+            <small style="color: #999;">
+                Порядок: {{ employee.order }}
+            </small>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; padding: 60px; background: #f9f9f9; border-radius: 10px;">
+    <p style="font-size: 18px; color: #666;">Сотрудники пока не добавлены</p>
+    <p>Добавьте сотрудников через <a href="/admin/" style="color: #667eea;">админ-панель</a></p>
+</div>
+{% endif %}
+{% endblock %}

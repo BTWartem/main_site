@@ -1,0 +1,46 @@
+# Python
+*.pyc
+*__pycache__/
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+*.log
+local_settings.py
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Media files (загружаемые пользователями)
+media/
+
+# Статические файлы в разработке
+staticfiles/
+
+# Environment variables
+.env
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+
+# Migrations (можно закомментировать если хочешь их сохранить)
+# companies/migrations/
+# services/migrations/
+# commercial_offers/migrations/

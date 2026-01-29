@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги{% endblock %}
+
+{% block content %}
+<h1>Услуги</h1>
+{% for category in categories %}
+    <h2>{{ category.name }}</h2>
+    <ul>
+    {% for service in category.service_set.all %}
+        <li>{{ service.name }}</li>
+    {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}

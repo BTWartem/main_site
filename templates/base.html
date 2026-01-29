@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Сайт компании{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        nav {
+            background: #f0f0f0;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav li {
+            position: relative;
+            margin-right: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            padding: 8px 12px;
+            display: block;
+        }
+        nav a:hover {
+            color: #007bff;
+            background: #e0e0e0;
+            border-radius: 4px;
+        }
+
+        /* Выпадающее меню */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            z-index: 100;
+        }
+        .dropdown-content a {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .content {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li class="dropdown">
+                <a href="#">Компании ▼</a>
+                <div class="dropdown-content">
+                    <a href="/companies/">Наша команда</a>
+                    <!-- Здесь можно добавить другие пункты позже -->
+                </div>
+            </li>
+            <li><a href="/services/">Услуги</a></li>
+            <li><a href="/offers/">Коммерческие предложения</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

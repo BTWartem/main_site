@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Коммерческие предложения{% endblock %}
+
+{% block content %}
+<h1>Коммерческие предложения</h1>
+<ul>
+{% for offer in offers %}
+    <li>{{ offer.name }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
