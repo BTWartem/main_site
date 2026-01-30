@@ -1,159 +1,64 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ service.name }}</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            margin: 0;
-            padding: 30px;
-            color: #333;
-            line-height: 1.5;
-        }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .breadcrumbs {
-            margin-bottom: 20px;
-            color: #666;
-        }
-        
-        .breadcrumbs a {
-            color: #007bff;
-            text-decoration: none;
-        }
-        
-        .service-header {
-            margin-bottom: 30px;
-        }
-        
-        .service-title {
-            margin-top: 0;
-            font-size: 28px;
-            color: #333;
-        }
-        
-        .service-category {
-            color: #666;
-            margin-bottom: 20px;
-        }
-        
-        .service-description {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-        }
-        
-        .child-services {
-            margin-bottom: 40px;
-        }
-        
-        .child-service-card {
-            border: 1px solid #eaeaea;
-            border-radius: 6px;
-            padding: 20px;
-            margin-bottom: 15px;
-        }
-        
-        .child-service-title {
-            margin-top: 0;
-            font-size: 18px;
-        }
-        
-        .child-service-title a {
-            color: #333;
-            text-decoration: none;
-        }
-        
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-        
-        .navigation a {
-            color: #007bff;
-            text-decoration: none;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <!-- Хлебные крошки -->
-        <div class="breadcrumbs">
-            <a href="/">Главная</a> → 
-            <a href="{% url 'category_services' service.category.id %}">{{ service.category.name }}</a>
-            {% if service.parent_service %}
-            → <a href="{% url 'service_detail' service.parent_service.id %}">{{ service.parent_service.name }}</a>
+{% extends 'services/base.html' %}
+
+{% block service_content %}
+<div style="max-width: 800px;">
+    <!-- Заголовок услуги -->
+    <h1 style="margin-top: 0; color: #333; font-size: 28px;">
+        {{ service.name }}
+    </h1>
+
+    <!-- Тип услуги -->
+    <div style="margin-bottom: 25px;">
+        <span style="display: inline-block; background: #f0f0f0; color: #666;
+                     padding: 4px 12px; border-radius: 12px; font-size: 13px;">
+            {% if service.is_main_service %}
+            Основная услуга
+            {% else %}
+            Подуслуга
             {% endif %}
-            → {{ service.name }}
-        </div>
-        
-        <!-- Заголовок услуги -->
-        <div class="service-header">
-            <h1 class="service-title">{{ service.name }}</h1>
-            <div class="service-category">
-                Категория: {{ service.category.name }}
+        </span>
+    </div>
+
+    <!-- Описание услуги -->
+    {% if service.description %}
+    <div style="margin-bottom: 40px;">
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 8px;">
+            <h3 style="margin-top: 0; font-size: 18px; margin-bottom: 15px;">
+                Описание услуги
+            </h3>
+            <div style="color: #444; line-height: 1.6;">
+                {{ service.description|linebreaks }}
             </div>
         </div>
-        
-        <!-- Описание услуги -->
-        {% if service.description %}
-        <div class="service-description">
-            {{ service.description|linebreaks }}
-        </div>
-        {% endif %}
-        
-        <!-- Дочерние услуги (если это основная услуга) -->
-        {% if child_services %}
-        <div class="child-services">
-            <h2 style="font-size: 22px; margin-bottom: 20px;">
-                Включает подуслуги:
-            </h2>
+    </div>
+    {% endif %}
+
+    <!-- Дочерние услуги (если это основная услуга) -->
+    {% if child_services %}
+    <div style="margin-bottom: 40px;">
+        <h3 style="font-size: 20px; margin-bottom: 20px;">
+            Включает подуслуги:
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
             {% for child in child_services %}
-            <div class="child-service-card">
-                <h3 class="child-service-title">
-                    <a href="{% url 'service_detail' child.id %}">
-                        {{ child.name }}
-                    </a>
-                </h3>
+            <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 20px;">
+                <a href="{% url 'service_detail' child.id %}"
+                   style="color: #333; text-decoration: none; font-size: 18px; display: block; margin-bottom: 10px;">
+                    {{ child.name }}
+                </a>
                 {% if child.description %}
-                <div style="color: #666; margin-top: 10px;">
-                    {{ child.description|truncatechars:150 }}
+                <div style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                    {{ child.description|truncatechars:120 }}
                 </div>
                 {% endif %}
-                <div style="margin-top: 15px;">
-                    <a href="{% url 'service_detail' child.id %}" 
-                       style="color: #007bff; text-decoration: none;">
-                        Подробнее →
-                    </a>
-                </div>
+                <a href="{% url 'service_detail' child.id %}"
+                   style="color: #007bff; text-decoration: none; font-size: 14px;">
+                    Подробнее →
+                </a>
             </div>
             {% endfor %}
         </div>
-        {% endif %}
-        
-        <!-- Навигация -->
-        <div class="navigation">
-            {% if parent_service %}
-            <a href="{% url 'service_detail' parent_service.id %}">
-                ← Назад к {{ parent_service.name }}
-            </a>
-            {% else %}
-            <a href="{% url 'category_services' service.category.id %}">
-                ← Назад к {{ service.category.name }}
-            </a>
-            {% endif %}
-            
-            <a href="/">На главную →</a>
-        </div>
     </div>
-</body>
-</html>
+    {% endif %}
+</div>
+{% endblock %}

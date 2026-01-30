@@ -38,7 +38,6 @@
             font-size: 15px;
             position: relative;
             transition: color 0.2s;
-            cursor: pointer;
         }
 
         nav a:hover {
@@ -65,15 +64,11 @@
             position: relative;
         }
 
-        .dropdown > a {
-            cursor: default; /* Заголовок не кликабельный */
-        }
-
-        .dropdown > a::after {
-            content: ' ▼';
-            font-size: 10px;
-            margin-left: 5px;
-            cursor: pointer;
+        .dropdown > div {
+            color: #555;
+            padding: 8px 0;
+            font-size: 15px;
+            cursor: default;
         }
 
         .dropdown-content {
@@ -100,7 +95,6 @@
             color: #555;
             text-decoration: none;
             font-size: 14px;
-            cursor: pointer;
         }
 
         .dropdown-content a:hover {
@@ -133,10 +127,11 @@
                 </a>
             </li>
 
+            <!-- Компании - не кликабельный заголовок -->
             <li class="dropdown">
-                <span style="color: #555; padding: 8px 0; font-size: 15px; display: block;">
+                <div>
                     Компании ▼
-                </span>
+                </div>
                 <div class="dropdown-content">
                     <a href="/companies/" class="{% if '/companies/' in request.path %}active{% endif %}">
                         Наша команда
@@ -144,14 +139,14 @@
                 </div>
             </li>
 
+            <!-- Услуги - не кликабельный заголовок -->
             <li class="dropdown">
-                <span style="color: #555; padding: 8px 0; font-size: 15px; display: block;">
+                <div>
                     Услуги ▼
-                </span>
+                </div>
                 <div class="dropdown-content">
                     {% for category in categories %}
-                    <a href="{% url 'category_services' category.id %}"
-                       class="{% if category.id == current_category_id %}active{% endif %}">
+                    <a href="{% url 'category_services' category.id %}">
                         {{ category.name }}
                     </a>
                     {% endfor %}

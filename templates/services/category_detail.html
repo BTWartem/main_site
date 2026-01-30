@@ -1,185 +1,77 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ category.name }}</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            margin: 0;
-            padding: 30px;
-            color: #333;
-            line-height: 1.5;
-        }
+{% extends 'services/base.html' %}
+
+{% block service_content %}
+<div>
+    <!-- Заголовок категории -->
+    <div style="margin-bottom: 30px;">
+        <h1 style="margin-top: 0; color: #333; font-size: 24px;">
+            {{ category.name }}
+        </h1>
         
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .breadcrumbs {
-            margin-bottom: 20px;
-            color: #666;
-        }
-        
-        .breadcrumbs a {
-            color: #007bff;
-            text-decoration: none;
-        }
-        
-        .category-header {
-            margin-bottom: 30px;
-        }
-        
-        .category-title {
-            margin-top: 0;
-            font-size: 28px;
-            color: #333;
-        }
-        
-        .category-description {
-            color: #666;
-            margin-top: 10px;
-        }
-        
-        .service-card {
-            border: 1px solid #eaeaea;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-        
-        .service-title {
-            margin-top: 0;
-            font-size: 20px;
-        }
-        
-        .service-title a {
-            color: #333;
-            text-decoration: none;
-        }
-        
-        .service-title a:hover {
-            color: #007bff;
-        }
-        
-        .service-description {
-            color: #666;
-            margin: 15px 0;
-        }
-        
-        .child-services {
-            margin-left: 20px;
-            padding-left: 20px;
-            border-left: 2px solid #f0f0f0;
-            margin-top: 15px;
-        }
-        
-        .child-service {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-        
-        .child-service-title {
-            margin-top: 0;
-            font-size: 16px;
-        }
-        
-        .child-service-title a {
-            color: #333;
-            text-decoration: none;
-        }
-        
-        .back-link {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-        
-        .back-link a {
-            color: #666;
-            text-decoration: none;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <!-- Хлебные крошки -->
-        <div class="breadcrumbs">
-            <a href="/">Главная</a> → {{ category.name }}
-        </div>
-        
-        <!-- Заголовок категории -->
-        <div class="category-header">
-            <h1 class="category-title">{{ category.name }}</h1>
-            {% if category.description %}
-            <div class="category-description">
-                {{ category.description }}
+        {% if category.description %}
+        <p style="color: #666; margin-top: 10px;">
+            {{ category.description }}
+        </p>
+        {% endif %}
+    </div>
+    
+    <!-- Все услуги категории -->
+    <div>
+        {% for service in main_services %}
+        <div style="margin-bottom: 30px; padding: 25px; border: 1px solid #eaeaea; border-radius: 8px;">
+            <!-- Заголовок услуги -->
+            <h2 style="margin-top: 0; color: #333; font-size: 20px;">
+                <a href="{% url 'service_detail' service.id %}" style="color: #333; text-decoration: none;">
+                    {{ service.name }}
+                </a>
+            </h2>
+            
+            <!-- Описание услуги -->
+            {% if service.description %}
+            <div style="color: #666; margin: 15px 0; line-height: 1.6;">
+                {{ service.description|truncatechars:250 }}
             </div>
             {% endif %}
-        </div>
-        
-        <!-- Основные услуги категории -->
-        <div>
-            {% for service in main_services %}
-            <div class="service-card">
-                <h2 class="service-title">
-                    <a href="{% url 'service_detail' service.id %}">
-                        {{ service.name }}
-                    </a>
-                </h2>
-                
-                {% if service.description %}
-                <div class="service-description">
-                    {{ service.description }}
+            
+            <!-- Подуслуги (если есть) -->
+            {% with children=service.child_services.all %}
+            {% if children %}
+            <div style="margin-top: 20px;">
+                <div style="color: #444; font-weight: 500; margin-bottom: 10px;">
+                    Подуслуги:
                 </div>
-                {% endif %}
-                
-                <!-- Подуслуги -->
-                {% with children=service.child_services.all %}
-                {% if children %}
-                <div class="child-services">
-                    <div style="color: #666; margin-bottom: 10px;">
-                        Подуслуги:
-                    </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;">
                     {% for child in children %}
-                    <div class="child-service">
-                        <h3 class="child-service-title">
-                            <a href="{% url 'service_detail' child.id %}">
-                                {{ child.name }}
-                            </a>
-                        </h3>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 6px;">
+                        <a href="{% url 'service_detail' child.id %}" 
+                           style="color: #333; text-decoration: none; font-weight: 500; display: block; margin-bottom: 8px;">
+                            {{ child.name }}
+                        </a>
                         {% if child.description %}
-                        <div style="color: #666; font-size: 14px; margin-top: 5px;">
-                            {{ child.description|truncatechars:120 }}
+                        <div style="color: #666; font-size: 13px;">
+                            {{ child.description|truncatechars:100 }}
                         </div>
                         {% endif %}
                     </div>
                     {% endfor %}
                 </div>
-                {% endif %}
-                {% endwith %}
-                
-                <div style="margin-top: 15px;">
-                    <a href="{% url 'service_detail' service.id %}" 
-                       style="color: #007bff; text-decoration: none;">
-                        Подробнее об услуге →
-                    </a>
-                </div>
             </div>
-            {% empty %}
-            <div style="text-align: center; padding: 60px 0;">
-                <p style="color: #666;">Услуги в этой категории пока не добавлены</p>
+            {% endif %}
+            {% endwith %}
+            
+            <!-- Ссылка на детальную страницу -->
+            <div style="margin-top: 20px;">
+                <a href="{% url 'service_detail' service.id %}" 
+                   style="color: #007bff; text-decoration: none; font-size: 14px;">
+                    Подробнее об услуге →
+                </a>
             </div>
-            {% endfor %}
         </div>
-        
-        <!-- Ссылка назад -->
-        <div class="back-link">
-            <a href="/">← Вернуться на главную</a>
+        {% empty %}
+        <div style="text-align: center; padding: 60px 0;">
+            <p style="color: #666;">Услуги в этой категории пока не добавлены</p>
         </div>
+        {% endfor %}
     </div>
-</body>
-</html>
+</div>
+{% endblock %}
