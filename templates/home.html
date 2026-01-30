@@ -3,14 +3,74 @@
 {% block title %}Главная страница{% endblock %}
 
 {% block content %}
-<h1>Добро пожаловать на сайт компании!</h1>
-<p>Выберите раздел в меню для навигации.</p>
-<ul>
-    <li><strong>Компании:</strong> Информация о сотрудниках (наша команда)</li>
-    <li><strong>Услуги:</strong> Перевозки, консалтинг, таможенное оформление</li>
-    <li><strong>КП:</strong> Коммерческие предложения</li>
-</ul>
+<div style="max-width: 1000px; margin: 0 auto;">
+    <!-- Приветственный блок -->
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="color: #333; font-size: 32px; margin-bottom: 15px;">
+            Комплексные логистические решения
+        </h1>
+        <p style="color: #666; font-size: 16px; max-width: 700px; margin: 0 auto;">
+            Профессиональные услуги в области международных перевозок, консалтинга
+            и таможенного оформления
+        </p>
+    </div>
 
-<h2>О компании</h2>
-<p>Здесь будет краткое описание компании, её миссия и ценности.</p>
+    <!-- Краткий обзор услуг -->
+    {% if categories %}
+    <div style="margin-bottom: 50px;">
+        <h2 style="color: #333; margin-bottom: 25px;">
+            Наши услуги
+        </h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            {% for category in categories %}
+            <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 25px;">
+                <h3 style="margin-top: 0; color: #333; font-size: 18px;">
+                    {{ category.name }}
+                </h3>
+
+                {% if category.description %}
+                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">
+                    {{ category.description }}
+                </p>
+                {% endif %}
+
+                <!-- Покажем первые 2-3 услуги категории -->
+                {% with services=category.services.filter|slice:":3" %}
+                {% if services %}
+                <div style="margin-bottom: 15px;">
+                    {% for service in services %}
+                    <div style="margin-bottom: 8px;">
+                        <a href="{% url 'service_detail' service.id %}"
+                           style="color: #007bff; text-decoration: none; font-size: 14px;">
+                            {{ service.name }}
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                <a href="{% url 'category_services' category.id %}"
+                   style="color: #007bff; text-decoration: none; font-size: 14px;">
+                    Все услуги категории →
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Контактный блок -->
+    <div style="text-align: center; padding: 30px; background: #f8f9fa; border-radius: 8px;">
+        <p style="color: #666; margin-bottom: 15px;">
+            Нужна консультация по услугам?
+        </p>
+        <a href="mailto:info@company.com"
+           style="display: inline-block; background: #007bff; color: white;
+                  padding: 10px 25px; text-decoration: none; border-radius: 6px;">
+            Написать нам
+        </a>
+    </div>
+</div>
 {% endblock %}
