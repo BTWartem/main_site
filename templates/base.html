@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <script>
+    // Блокировка рендеринга до применения темы
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const html = document.documentElement;
+
+        if (savedTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+        } else if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        }
+        })();
+    </script>
+    <style>
+        /* Скрываем всё до применения темы */
+        body:not([data-theme]):not(.theme-loaded) {
+            visibility: hidden;
+        }
+
+        /* Показываем после загрузки темы */
+        body.theme-loaded,
+        body[data-theme] {
+            visibility: visible;
+        }
+    </style>
     <meta charset="UTF-8">
     <title>{% block title %}Сайт компании{% endblock %}</title>
     <style>
@@ -88,7 +114,7 @@
             font-weight: 500;
         }
 
-        /* Выпадающее меню - ЧИСТЫЙ CSS */
+        /* Выпадающее меню */
         .dropdown {
             position: relative;
         }
@@ -108,7 +134,6 @@
             background: rgba(0, 123, 255, 0.1);
         }
 
-        /* СТАРАЯ ПРОВЕРЕННАЯ ВЕРСИЯ */
         .dropdown-content {
             display: none;
             position: absolute;
@@ -191,12 +216,28 @@
         .text-small {
             font-size: 14px;
         }
+
+        /* Скрываем стандартную стрелку details */
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details > summary {
+            list-style: none;
+        }
+
+        details[open] .dropdown-content {
+            display: block;
+        }
+
+        details .dropdown-content {
+            display: none;
+        }
     </style>
 </head>
 <body>
     <nav>
         <ul>
-            <!-- Левая часть меню -->
             <div style="display: flex; gap: 20px; align-items: center;">
                 <li>
                     <a href="/" class="{% if request.path == '/' %}active{% endif %}">
@@ -232,25 +273,6 @@
                     </details>
                 </li>
 
-                <style>
-                    /* Скрываем стандартную стрелку */
-                    details > summary::-webkit-details-marker {
-                        display: none;
-                    }
-
-                    details > summary {
-                        list-style: none;
-                    }
-
-                    details[open] .dropdown-content {
-                        display: block;
-                    }
-
-                    .dropdown-content {
-                        display: none;
-                    }
-                </style>
-
                 <li>
                     <a href="/offers/" class="{% if '/offers/' in request.path %}active{% endif %}">
                         КП
@@ -258,7 +280,6 @@
                 </li>
             </div>
 
-            <!-- Правая часть - переключатель темы -->
             <li>
                 <div class="theme-switcher" id="themeToggle">
                     <span class="theme-icon" id="themeIcon">🌙</span>
@@ -273,7 +294,6 @@
         {% endblock %}
     </div>
 
-    <!-- Футер -->
     <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--footer-border); text-align: center;">
         <p class="text-muted text-small">
             © 2026 Компания. Все права защищены.
@@ -281,41 +301,78 @@
     </div>
 
     <script>
-        function toggleTheme() {
-            const html = document.documentElement;
-            const themeIcon = document.getElementById('themeIcon');
-            const themeText = document.getElementById('themeText');
-
-            if (html.getAttribute('data-theme') === 'dark') {
-                // Переключаем на светлую
-                html.removeAttribute('data-theme');
-                themeIcon.textContent = '🌙';
-                themeText.textContent = 'Тёмная';
-                localStorage.setItem('theme', 'light');
-            } else {
-                // Переключаем на тёмную
-                html.setAttribute('data-theme', 'dark');
-                themeIcon.textContent = '☀️';
-                themeText.textContent = 'Светлая';
-                localStorage.setItem('theme', 'dark');
-            }
-        }
-
-        // Загрузка сохранённой темы
-        document.addEventListener('DOMContentLoaded', function() {
-            const savedTheme = localStorage.getItem('theme');
-            const themeIcon = document.getElementById('themeIcon');
-            const themeText = document.getElementById('themeText');
-
-            if (savedTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                themeIcon.textContent = '☀️';
-                themeText.textContent = 'Светлая';
+        (function() {
+            function applyThemeImmediately() {
+                const savedTheme = localStorage.getItem('theme');
+                const html = document.documentElement;
+                if (savedTheme === 'dark') {
+                    html.setAttribute('data-theme', 'dark');
+                } else if (savedTheme === 'light') {
+                    html.removeAttribute('data-theme');
+                } else {
+                    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        html.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        localStorage.setItem('theme', 'light');
+                    }
+                }
+                document.body.classList.add('theme-loaded');
             }
 
-            // Назначаем обработчик клика только для переключателя темы
-            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-        });
+            function setupThemeSwitcher() {
+                const html = document.documentElement;
+                const themeIcon = document.getElementById('themeIcon');
+                const themeText = document.getElementById('themeText');
+                const themeToggle = document.getElementById('themeToggle');
+
+                function updateThemeSwitcher() {
+                    const isDark = html.getAttribute('data-theme') === 'dark';
+                    if (isDark) {
+                        themeIcon.textContent = '☀️';
+                        themeText.textContent = 'Светлая';
+                    } else {
+                        themeIcon.textContent = '🌙';
+                        themeText.textContent = 'Тёмная';
+                    }
+                }
+
+                function toggleTheme() {
+                    const isDark = html.getAttribute('data-theme') === 'dark';
+                    if (isDark) {
+                        html.removeAttribute('data-theme');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        html.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                    updateThemeSwitcher();
+                }
+                themeToggle.addEventListener('click', toggleTheme);
+                updateThemeSwitcher();
+            }
+
+            function watchSystemTheme() {
+                const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                mediaQuery.addEventListener('change', (e) => {
+                    const savedTheme = localStorage.getItem('theme');
+                    if (!savedTheme) {
+                        const html = document.documentElement;
+                        if (e.matches) {
+                            html.setAttribute('data-theme', 'dark');
+                        } else {
+                            html.removeAttribute('data-theme');
+                        }
+                        setupThemeSwitcher();
+                    }
+                });
+            }
+            applyThemeImmediately();
+            document.addEventListener('DOMContentLoaded', function() {
+                setupThemeSwitcher();
+                watchSystemTheme();
+            });
+        })();
     </script>
 </body>
 </html>

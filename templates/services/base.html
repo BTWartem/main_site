@@ -9,7 +9,7 @@
                 <!-- Заголовок меню -->
                 <div style="margin-bottom: 20px;">
                     <h3 style="margin-top: 0; color: var(--text-color); font-size: 18px;">
-                        📂 Категории услуг
+                        Категории услуг
                     </h3>
                 </div>
 
@@ -21,10 +21,6 @@
                               color: {% if cat.id == category.id %}var(--accent-color){% else %}var(--text-color){% endif %};
                               text-decoration: none; border-radius: 4px;
                               {% if cat.id == category.id %}background: rgba(0, 123, 255, 0.1); font-weight: 500;{% endif %}">
-                        {% if "перевоз" in cat.name.lower %}🚚
-                        {% elif "консалт" in cat.name.lower %}💼
-                        {% elif "тамож" in cat.name.lower %}📋
-                        {% else %}🔧{% endif %}
                         {{ cat.name }}
                     </a>
                     {% endfor %}

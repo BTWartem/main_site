@@ -13,9 +13,9 @@
                      color: var(--muted-color); padding: 6px 14px;
                      border-radius: 20px; font-size: 13px; border: 1px solid var(--card-border);">
             {% if service.is_main_service %}
-            📌 Основная услуга
+            Основная услуга
             {% else %}
-            🔗 Подуслуга
+            Подуслуга
             {% endif %}
         </span>
     </div>
@@ -36,7 +36,7 @@
     {% if child_services %}
     <div style="margin-bottom: 40px;">
         <h3 style="font-size: 20px; margin-bottom: 20px; color: var(--text-color);">
-            📋 Включает подуслуги:
+            Включает подуслуги:
         </h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
             {% for child in child_services %}
@@ -51,10 +51,6 @@
                     {{ child.description|truncatechars:120 }}
                 </div>
                 {% endif %}
-                <a href="{% url 'service_detail' child.id %}"
-                   style="color: var(--accent-color); text-decoration: none; font-size: 14px;">
-                    Подробнее →
-                </a>
             </div>
             {% endfor %}
         </div>
