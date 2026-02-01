@@ -38,20 +38,21 @@
             {% with children=service.child_services.all %}
             {% if children %}
             <div style="margin-top: 20px;">
-                <div style="color: var(--text-color); font-weight: 500; margin-bottom: 15px;">
-                    📋 Подуслуги:
+                <div style="color: var(--text-color); font-weight: 500; margin-bottom: 15px; font-size: 16px;">
+                    📋 Состав услуги:
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">
                     {% for child in children %}
-                    <div style="padding: 15px; background: var(--card-bg); border: 1px solid var(--card-border);
-                                border-radius: 6px; border-left: 4px solid var(--accent-color);">
+                    <div style="padding: 15px; background: var(--card-bg);
+                                border: 1px solid var(--card-border); border-radius: 6px;
+                                border-left: 4px solid var(--accent-color);">
                         <a href="{% url 'service_detail' child.id %}"
-                           style="color: var(--text-color); text-decoration: none; font-weight: 500;
-                                  display: block; margin-bottom: 8px;">
+                           style="color: var(--text-color); text-decoration: none;
+                                  font-weight: 500; display: block; margin-bottom: 8px;">
                             {{ child.name }}
                         </a>
                         {% if child.description %}
-                        <div style="color: var(--muted-color); font-size: 13px;">
+                        <div style="color: var(--muted-color); font-size: 13px; line-height: 1.4;">
                             {{ child.description|truncatechars:100 }}
                         </div>
                         {% endif %}
@@ -65,8 +66,7 @@
             <!-- Ссылка на детальную страницу -->
             <div style="margin-top: 20px;">
                 <a href="{% url 'service_detail' service.id %}"
-                   style="color: var(--accent-color); text-decoration: none; font-size: 14px;
-                          font-weight: 500;">
+                   style="color: var(--accent-color); text-decoration: none; font-size: 14px; font-weight: 500;">
                     Подробнее об услуге →
                 </a>
             </div>

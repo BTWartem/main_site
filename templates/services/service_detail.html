@@ -3,32 +3,31 @@
 {% block service_content %}
 <div style="max-width: 800px;">
     <!-- Заголовок услуги -->
-    <h1 style="margin-top: 0; color: #333; font-size: 28px;">
+    <h1 style="margin-top: 0; color: var(--text-color); font-size: 28px;">
         {{ service.name }}
     </h1>
 
     <!-- Тип услуги -->
     <div style="margin-bottom: 25px;">
-        <span style="display: inline-block; background: #f0f0f0; color: #666;
-                     padding: 4px 12px; border-radius: 12px; font-size: 13px;">
+        <span style="display: inline-block; background: var(--card-bg);
+                     color: var(--muted-color); padding: 6px 14px;
+                     border-radius: 20px; font-size: 13px; border: 1px solid var(--card-border);">
             {% if service.is_main_service %}
-            Основная услуга
+            📌 Основная услуга
             {% else %}
-            Подуслуга
+            🔗 Подуслуга
             {% endif %}
         </span>
     </div>
 
     <!-- Описание услуги -->
     {% if service.description %}
-    <div style="margin-bottom: 40px;">
-        <div style="background: #f8f9fa; padding: 25px; border-radius: 8px;">
-            <h3 style="margin-top: 0; font-size: 18px; margin-bottom: 15px;">
-                Описание услуги
-            </h3>
-            <div style="color: #444; line-height: 1.6;">
-                {{ service.description|linebreaks }}
-            </div>
+    <div class="card" style="margin-bottom: 40px;">
+        <h3 style="margin-top: 0; font-size: 18px; margin-bottom: 15px; color: var(--text-color);">
+            Описание услуги
+        </h3>
+        <div style="color: var(--text-color); line-height: 1.6;">
+            {{ service.description|linebreaks }}
         </div>
     </div>
     {% endif %}
@@ -36,21 +35,26 @@
     <!-- Дочерние услуги (если это основная услуга) -->
     {% if child_services %}
     <div style="margin-bottom: 40px;">
-        <h3 style="font-size: 20px; margin-bottom: 20px;">
-            Включает подуслуги:
+        <h3 style="font-size: 20px; margin-bottom: 20px; color: var(--text-color);">
+            📋 Включает подуслуги:
         </h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
             {% for child in child_services %}
-            <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 20px;">
+            <div class="card">
                 <a href="{% url 'service_detail' child.id %}"
-                   style="color: #333; text-decoration: none; font-size: 18px; display: block; margin-bottom: 10px;">
+                   style="color: var(--text-color); text-decoration: none;
+                          font-size: 18px; display: block; margin-bottom: 10px; font-weight: 500;">
                     {{ child.name }}
                 </a>
                 {% if child.description %}
-                <div style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                <div style="color: var(--muted-color); font-size: 14px; margin-bottom: 15px;">
                     {{ child.description|truncatechars:120 }}
                 </div>
                 {% endif %}
+                <a href="{% url 'service_detail' child.id %}"
+                   style="color: var(--accent-color); text-decoration: none; font-size: 14px;">
+                    Подробнее →
+                </a>
             </div>
             {% endfor %}
         </div>

@@ -88,7 +88,7 @@
             font-weight: 500;
         }
 
-        /* Выпадающее меню */
+        /* Выпадающее меню - ЧИСТЫЙ CSS */
         .dropdown {
             position: relative;
         }
@@ -97,10 +97,18 @@
             color: var(--nav-text);
             padding: 8px 15px;
             font-size: 15px;
-            cursor: default;
+            cursor: pointer;
             display: inline-block;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            user-select: none;
         }
 
+        .dropdown > div:hover {
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        /* СТАРАЯ ПРОВЕРЕННАЯ ВЕРСИЯ */
         .dropdown-content {
             display: none;
             position: absolute;
@@ -108,11 +116,11 @@
             left: 0;
             background: var(--card-bg);
             min-width: 200px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
             border: 1px solid var(--card-border);
             border-radius: 6px;
             padding: 8px 0;
-            z-index: 100;
+            z-index: 1000;
         }
 
         .dropdown:hover .dropdown-content {
@@ -125,11 +133,13 @@
             color: var(--nav-text);
             text-decoration: none;
             font-size: 14px;
+            transition: all 0.2s;
         }
 
         .dropdown-content a:hover {
             background: var(--nav-hover);
             color: white;
+            padding-left: 20px;
         }
 
         /* Переключатель темы */
@@ -187,7 +197,7 @@
     <nav>
         <ul>
             <!-- Левая часть меню -->
-            <div style="display: flex; gap: 20px;">
+            <div style="display: flex; gap: 20px; align-items: center;">
                 <li>
                     <a href="/" class="{% if request.path == '/' %}active{% endif %}">
                         Главная
@@ -195,28 +205,51 @@
                 </li>
 
                 <li class="dropdown">
-                    <div>
-                        Компании ▼
-                    </div>
-                    <div class="dropdown-content">
-                        <a href="/companies/" class="{% if '/companies/' in request.path %}active{% endif %}">
-                            Наша команда
-                        </a>
-                    </div>
+                    <details>
+                        <summary style="color: var(--nav-text); padding: 8px 15px; font-size: 15px;
+                                        cursor: pointer; border-radius: 4px; list-style: none;">
+                            Компании ▼
+                        </summary>
+                        <div class="dropdown-content" style="position: absolute; left: 0; top: 100%;">
+                            <a href="/companies/">Наша команда</a>
+                        </div>
+                    </details>
                 </li>
 
                 <li class="dropdown">
-                    <div>
-                        Услуги ▼
-                    </div>
-                    <div class="dropdown-content">
-                        {% for category in categories %}
-                        <a href="{% url 'category_services' category.id %}">
-                            {{ category.name }}
-                        </a>
-                        {% endfor %}
-                    </div>
+                    <details>
+                        <summary style="color: var(--nav-text); padding: 8px 15px; font-size: 15px;
+                                        cursor: pointer; border-radius: 4px; list-style: none;">
+                            Услуги ▼
+                        </summary>
+                        <div class="dropdown-content" style="position: absolute; left: 0; top: 100%;">
+                            {% for category in categories %}
+                            <a href="{% url 'category_services' category.id %}">
+                                {{ category.name }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </details>
                 </li>
+
+                <style>
+                    /* Скрываем стандартную стрелку */
+                    details > summary::-webkit-details-marker {
+                        display: none;
+                    }
+
+                    details > summary {
+                        list-style: none;
+                    }
+
+                    details[open] .dropdown-content {
+                        display: block;
+                    }
+
+                    .dropdown-content {
+                        display: none;
+                    }
+                </style>
 
                 <li>
                     <a href="/offers/" class="{% if '/offers/' in request.path %}active{% endif %}">
@@ -243,12 +276,11 @@
     <!-- Футер -->
     <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--footer-border); text-align: center;">
         <p class="text-muted text-small">
-            © 2024 Компания. Все права защищены.
+            © 2026 Компания. Все права защищены.
         </p>
     </div>
 
     <script>
-        // Функция переключения темы
         function toggleTheme() {
             const html = document.documentElement;
             const themeIcon = document.getElementById('themeIcon');
@@ -281,7 +313,7 @@
                 themeText.textContent = 'Светлая';
             }
 
-            // Назначаем обработчик клика
+            // Назначаем обработчик клика только для переключателя темы
             document.getElementById('themeToggle').addEventListener('click', toggleTheme);
         });
     </script>
