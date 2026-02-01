@@ -51,10 +51,6 @@
                     {{ child.description|truncatechars:120 }}
                 </div>
                 {% endif %}
-                <a href="{% url 'service_detail' child.id %}"
-                   style="color: #007bff; text-decoration: none; font-size: 14px;">
-                    Подробнее →
-                </a>
             </div>
             {% endfor %}
         </div>

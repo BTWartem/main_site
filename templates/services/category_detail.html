@@ -3,52 +3,55 @@
 {% block service_content %}
 <div>
     <!-- Заголовок категории -->
-    <div style="margin-bottom: 30px;">
-        <h1 style="margin-top: 0; color: #333; font-size: 24px;">
+    <div class="card" style="margin-bottom: 30px;">
+        <h1 style="margin-top: 0; color: var(--text-color); font-size: 24px;">
             {{ category.name }}
         </h1>
-        
+
         {% if category.description %}
-        <p style="color: #666; margin-top: 10px;">
+        <p style="color: var(--muted-color); margin-top: 10px;">
             {{ category.description }}
         </p>
         {% endif %}
     </div>
-    
+
     <!-- Все услуги категории -->
     <div>
         {% for service in main_services %}
-        <div style="margin-bottom: 30px; padding: 25px; border: 1px solid #eaeaea; border-radius: 8px;">
+        <div class="card" style="margin-bottom: 30px;">
             <!-- Заголовок услуги -->
-            <h2 style="margin-top: 0; color: #333; font-size: 20px;">
-                <a href="{% url 'service_detail' service.id %}" style="color: #333; text-decoration: none;">
+            <h2 style="margin-top: 0; color: var(--text-color); font-size: 20px;">
+                <a href="{% url 'service_detail' service.id %}"
+                   style="color: var(--text-color); text-decoration: none;">
                     {{ service.name }}
                 </a>
             </h2>
-            
+
             <!-- Описание услуги -->
             {% if service.description %}
-            <div style="color: #666; margin: 15px 0; line-height: 1.6;">
+            <div style="color: var(--muted-color); margin: 15px 0; line-height: 1.6;">
                 {{ service.description|truncatechars:250 }}
             </div>
             {% endif %}
-            
+
             <!-- Подуслуги (если есть) -->
             {% with children=service.child_services.all %}
             {% if children %}
             <div style="margin-top: 20px;">
-                <div style="color: #444; font-weight: 500; margin-bottom: 10px;">
-                    Подуслуги:
+                <div style="color: var(--text-color); font-weight: 500; margin-bottom: 15px;">
+                    📋 Подуслуги:
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">
                     {% for child in children %}
-                    <div style="padding: 15px; background: #f8f9fa; border-radius: 6px;">
-                        <a href="{% url 'service_detail' child.id %}" 
-                           style="color: #333; text-decoration: none; font-weight: 500; display: block; margin-bottom: 8px;">
+                    <div style="padding: 15px; background: var(--card-bg); border: 1px solid var(--card-border);
+                                border-radius: 6px; border-left: 4px solid var(--accent-color);">
+                        <a href="{% url 'service_detail' child.id %}"
+                           style="color: var(--text-color); text-decoration: none; font-weight: 500;
+                                  display: block; margin-bottom: 8px;">
                             {{ child.name }}
                         </a>
                         {% if child.description %}
-                        <div style="color: #666; font-size: 13px;">
+                        <div style="color: var(--muted-color); font-size: 13px;">
                             {{ child.description|truncatechars:100 }}
                         </div>
                         {% endif %}
@@ -58,18 +61,19 @@
             </div>
             {% endif %}
             {% endwith %}
-            
+
             <!-- Ссылка на детальную страницу -->
             <div style="margin-top: 20px;">
-                <a href="{% url 'service_detail' service.id %}" 
-                   style="color: #007bff; text-decoration: none; font-size: 14px;">
+                <a href="{% url 'service_detail' service.id %}"
+                   style="color: var(--accent-color); text-decoration: none; font-size: 14px;
+                          font-weight: 500;">
                     Подробнее об услуге →
                 </a>
             </div>
         </div>
         {% empty %}
-        <div style="text-align: center; padding: 60px 0;">
-            <p style="color: #666;">Услуги в этой категории пока не добавлены</p>
+        <div class="card" style="text-align: center; padding: 40px 0;">
+            <p style="color: var(--muted-color);">Услуги в этой категории пока не добавлены</p>
         </div>
         {% endfor %}
     </div>
