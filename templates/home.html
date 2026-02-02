@@ -23,6 +23,7 @@
             <p style="color: var(--muted-color); margin-bottom: 20px;">
                 Познакомьтесь с нашими специалистами
             </p>
+            <a href="/companies/" class="btn-secondary">Подробнее</a>
         </div>
 
         <div class="card" style="text-align: center;">
@@ -31,7 +32,7 @@
             <p style="color: var(--muted-color); margin-bottom: 20px;">
                 Полный перечень наших услуг
             </p>
-        </div>
+            <a href="/services/" class="btn-secondary">Подробнее</a>        </div>
 
         <div class="card" style="text-align: center;">
             <div style="font-size: 48px; margin-bottom: 20px;">💰</div>
@@ -39,8 +40,51 @@
             <p style="color: var(--muted-color); margin-bottom: 20px;">
                 Специальные условия для вашего бизнеса
             </p>
+            <a href="/offers/" class="btn-secondary">Подробнее</a>
         </div>
     </div>
+
+    <!-- Блок для зарегистрированных пользователей -->
+    {% if user.is_authenticated %}
+    <div class="card" style="text-align: center; margin-bottom: 40px; background: rgba(0, 123, 255, 0.05); border-color: var(--accent-color);">
+        <h3 style="margin-top: 0; color: var(--text-color);">
+            Добро пожаловать в личный кабинет, {{ user.first_name }}!
+        </h3>
+        <p style="color: var(--muted-color); margin-bottom: 20px;">
+            У вас есть доступ к персонализированным коммерческим предложениям и управлению профилем
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'dashboard' %}" class="btn-primary">
+                Перейти в личный кабинет
+            </a>
+            <a href="{% url 'my_offers' %}" class="btn-secondary">
+                Мои КП
+            </a>
+            <a href="{% url 'profile_edit' %}" class="btn-secondary">
+                Редактировать профиль
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <!-- Блок для новых пользователей -->
+    <div class="card" style="text-align: center; margin-bottom: 40px; background: rgba(40, 167, 69, 0.05); border-color: var(--success-color);">
+        <h3 style="margin-top: 0; color: var(--text-color);">
+            Получите персонализированные предложения
+        </h3>
+        <p style="color: var(--muted-color); margin-bottom: 20px;">
+            Зарегистрируйтесь, чтобы получать индивидуальные коммерческие предложения,
+            отслеживать статус заявок и управлять профилем компании
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'register' %}" class="btn-primary" style="background: var(--success-color);">
+                Зарегистрироваться
+            </a>
+            <a href="{% url 'login' %}" class="btn-secondary">
+                Уже есть аккаунт? Войти
+            </a>
+        </div>
+    </div>
+    {% endif %}
 
     <!-- Контактный блок -->
     <div class="card" style="text-align: center;">
@@ -50,18 +94,14 @@
         <p style="color: var(--muted-color); margin-bottom: 20px;">
             Готовы обсудить ваши задачи и предложить оптимальное решение
         </p>
-        <div style="display: flex; gap: 15px; justify-content: center;">
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
             <a href="mailto:info@company.com"
-               style="display: inline-block; background: var(--accent-color); color: white;
-                      padding: 10px 25px; text-decoration: none; border-radius: 6px;
-                      transition: transform 0.2s;">
-                📧 Написать на почту
+               class="btn-primary">
+                Написать на почту
             </a>
             <a href="tel:+78001234567"
-               style="display: inline-block; background: var(--muted-color); color: white;
-                      padding: 10px 25px; text-decoration: none; border-radius: 6px;
-                      transition: transform 0.2s;">
-                📞 Позвонить
+               class="btn-secondary">
+                Позвонить
             </a>
         </div>
     </div>

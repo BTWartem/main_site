@@ -4,7 +4,6 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
@@ -16,7 +15,6 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
 # Application definition
 
 INSTALLED_APPS = [
@@ -26,6 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'accounts.apps.AccountsConfig',  # Новое приложение для ЛК
     'companies',
     'services',
     'commercial_offers',
@@ -54,13 +53,13 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'services.context_processors.categories_context',
+                'accounts.context_processors.user_profile_context',  # Добавляем контекст-процессор
             ],
         },
     },
 ]
 
 WSGI_APPLICATION = 'main_project.wsgi.application'
-
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
@@ -75,7 +74,6 @@ DATABASES = {
         'PORT': '5432',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
@@ -95,27 +93,69 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'ru-ru'  # Изменено на русский
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Moscow'  # Изменено на московское время
 
 USE_I18N = True
 
 USE_TZ = True
-
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
 
+# Для продакшена добавьте:
+# STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# Создай папку для фото сотрудников
-os.makedirs(os.path.join(MEDIA_ROOT, 'employees/photos'), exist_ok=True)
+# Настройки аутентификации для личного кабинета
+LOGIN_URL = '/accounts/login/'  # Куда перенаправлять неавторизованных пользователей
+LOGIN_REDIRECT_URL = '/accounts/'  # Куда перенаправлять после успешного входа
+LOGOUT_REDIRECT_URL = '/'  # Куда перенаправлять после выхода
 
+# Email settings (для восстановления пароля)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # Пока выводит в консоль
+# Для продакшена раскомментируйте и настройте:
+"""
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.yandex.ru'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'your_email@yandex.ru'
+EMAIL_HOST_PASSWORD = 'your_password'
+DEFAULT_FROM_EMAIL = 'your_email@yandex.ru'
+"""
+
+# Создание необходимых папок в медиа
+os.makedirs(os.path.join(MEDIA_ROOT, 'employees/photos'), exist_ok=True)
+os.makedirs(os.path.join(MEDIA_ROOT, 'accounts/avatars'), exist_ok=True)  # Для аватаров ЛК
+os.makedirs(os.path.join(MEDIA_ROOT, 'offers'), exist_ok=True)  # Для документов КП
+
+# Настройка сообщений
+from django.contrib.messages import constants as messages
+MESSAGE_TAGS = {
+    messages.DEBUG: 'alert-secondary',
+    messages.INFO: 'alert-info',
+    messages.SUCCESS: 'alert-success',
+    messages.WARNING: 'alert-warning',
+    messages.ERROR: 'alert-danger',
+}
+
+# Дополнительные настройки
+SESSION_COOKIE_AGE = 1209600  # 2 недели в секундах
+SESSION_SAVE_EVERY_REQUEST = True  # Обновлять сессию при каждом запросе
+
+# Для продакшена добавьте:
+"""
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+"""

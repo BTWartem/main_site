@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="lk-container">
+    <div class="card" style="max-width: 1000px; margin: 0 auto;">
+        <!-- Шапка ЛК -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="lk-avatar" style="width: 80px; height: 80px; font-size: 24px;">
+                    {% if user.clientprofile.avatar %}
+                        <img src="{{ user.clientprofile.avatar.url }}" alt="{{ user.get_full_name }}">
+                    {% else %}
+                        {{ user.clientprofile.get_initials|default:user.username|first|upper }}
+                    {% endif %}
+                </div>
+                <div>
+                    <h1 style="margin: 0 0 5px;">Добро пожаловать, {{ user.first_name|default:user.username }}!</h1>
+                    {% if user.clientprofile.company_name %}
+                    <p style="color: var(--muted-color); margin: 0;">{{ user.clientprofile.company_name }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Навигация ЛК -->
+            <nav class="lk-nav-vertical" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 15px; min-width: 200px;">
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px;">
+                        <a href="{% url 'dashboard' %}" class="active-nav" style="display: block; padding: 12px 16px; text-decoration: none; color: white; border-radius: 6px; background: var(--nav-hover); font-weight: 500;">
+                            Дашборд
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 8px;">
+                        <a href="{% url 'my_offers' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
+                            Мои КП
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 8px;">
+                        <a href="{% url 'profile_view' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
+                            Профиль
+                        </a>
+                    </li>
+                    <li style="margin-top: 20px; border-top: 1px solid var(--card-border); padding-top: 15px;">
+                        <a href="{% url 'logout' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--danger-color); border-radius: 6px; border: 1px solid var(--danger-color); text-align: center;">
+                            Выйти
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div style="margin-top: 30px;">
+            <h2 style="margin-top: 0;">Обзор</h2>
+
+            <!-- Быстрые действия -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div class="card" style="text-align: center; background: rgba(0, 123, 255, 0.05);">
+                    <h3 style="margin-top: 0;">Мои КП</h3>
+                    <p>Просмотр коммерческих предложений</p>
+                    <a href="{% url 'my_offers' %}" class="btn-primary" style="display: inline-block; margin-top: 10px;">
+                        Перейти
+                    </a>
+                </div>
+
+                <div class="card" style="text-align: center; background: rgba(40, 167, 69, 0.05);">
+                    <h3 style="margin-top: 0;">Профиль</h3>
+                    <p>Управление личными данными</p>
+                    <a href="{% url 'profile_edit' %}" class="btn-primary" style="display: inline-block; margin-top: 10px;">
+                        Редактировать
+                    </a>
+                </div>
+
+                <div class="card" style="text-align: center; background: rgba(255, 193, 7, 0.05);">
+                    <h3 style="margin-top: 0;">Услуги</h3>
+                    <p>Наши услуги и предложения</p>
+                    <a href="/services/" class="btn-primary" style="display: inline-block; margin-top: 10px;">
+                        Посмотреть
+                    </a>
+                </div>
+            </div>
+
+            {% if not user.clientprofile.company_name %}
+            <!-- Заполнение профиля -->
+            <div class="card" style="background: rgba(255, 193, 7, 0.1); border-color: var(--warning-color); margin-bottom: 30px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="font-size: 24px;">⚠️</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-top: 0; color: var(--warning-color);">Заполните профиль</h3>
+                        <p>Для полного доступа к функциям личного кабинета, пожалуйста, заполните информацию о вашей компании.</p>
+                    </div>
+                    <a href="{% url 'profile_edit' %}" class="btn-primary">
+                        Заполнить профиль
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Последние активности -->
+            <div class="card">
+                <h3 style="margin-top: 0;">Последние активности</h3>
+                <div style="text-align: center; padding: 40px;">
+                    <h4>Пока нет активностей</h4>
+                    <p class="text-muted">Здесь будут отображаться ваши последние действия</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .lk-nav-vertical a {
+        display: block;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: var(--nav-text);
+        border-radius: 6px;
+        transition: all 0.2s;
+        margin-bottom: 5px;
+    }
+
+    .lk-nav-vertical a:hover {
+        background: rgba(0, 123, 255, 0.1);
+    }
+
+    .lk-nav-vertical a.active-nav {
+        background: var(--nav-hover);
+        color: white;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .lk-container > .card > div:first-child {
+            flex-direction: column;
+        }
+
+        .lk-nav-vertical {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}

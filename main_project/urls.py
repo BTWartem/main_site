@@ -10,8 +10,12 @@ urlpatterns = [
     path('companies/', include('companies.urls')),
     path('services/', include('services.urls')),
     path('offers/', include('commercial_offers.urls')),
+    path('accounts/', include('accounts.urls')),  # Добавляем маршруты личного кабинета
 ]
 
 # Только для разработки! В продакшене используй nginx/apache
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Можно также добавить для статики в разработке:
+    # from django.contrib.staticfiles.urls import staticfiles_urlpatterns
+    # urlpatterns += staticfiles_urlpatterns()

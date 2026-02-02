@@ -43,6 +43,10 @@
             --accent-color: #007bff;
             --muted-color: #666666;
             --footer-border: #eaeaea;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
         }
 
         [data-theme="dark"] {
@@ -58,6 +62,10 @@
             --accent-color: #4dabf7;
             --muted-color: #a0a0a0;
             --footer-border: #404040;
+            --success-color: #20c997;
+            --danger-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --info-color: #3dc7d6;
         }
 
         body {
@@ -217,6 +225,50 @@
             font-size: 14px;
         }
 
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--nav-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 123, 255, 0.1);
+            border-color: var(--nav-hover);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
         /* Скрываем стандартную стрелку details */
         details > summary::-webkit-details-marker {
             display: none;
@@ -233,12 +285,396 @@
         details .dropdown-content {
             display: none;
         }
+
+        /* Сообщения */
+        .messages {
+            max-width: 1000px;
+            margin: 0 auto 20px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert::before {
+            font-size: 18px;
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-color: rgba(40, 167, 69, 0.2);
+            color: var(--success-color);
+        }
+
+        .alert-success::before {
+            content: "✅";
+        }
+
+        .alert-error {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger-color);
+        }
+
+        .alert-error::before {
+            content: "❌";
+        }
+
+        .alert-info {
+            background-color: rgba(0, 123, 255, 0.1);
+            border-color: rgba(0, 123, 255, 0.2);
+            color: var(--accent-color);
+        }
+
+        .alert-info::before {
+            content: "ℹ️";
+        }
+
+        .alert-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning-color);
+        }
+
+        .alert-warning::before {
+            content: "⚠️";
+        }
+
+        /* Профиль пользователя в навигации */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        .user-company {
+            font-size: 12px;
+            color: var(--muted-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .form-control[readonly] {
+            background-color: rgba(0, 0, 0, 0.05);
+            cursor: not-allowed;
+        }
+
+        [data-theme="dark"] .form-control[readonly] {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-error {
+            color: var(--danger-color);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        form small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted-color);
+            font-size: 12px;
+        }
+
+        /* Личный кабинет - исправленная верстка */
+        .lk-container {
+            display: flex;
+            min-height: 70vh;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .lk-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            min-width: 250px;
+        }
+
+        .lk-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .sidebar-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 25px;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .sidebar-card::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-card::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar-card::-webkit-scrollbar-thumb {
+            background: var(--muted-color);
+            border-radius: 3px;
+        }
+
+        /* Исправления для аватара и навигации ЛК */
+        .lk-user-info {
+            text-align: center;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .lk-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .lk-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .lk-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lk-nav li {
+            margin-bottom: 8px;
+        }
+
+        .lk-nav a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: var(--nav-text);
+            border-radius: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lk-nav a:hover {
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        .lk-nav a.active-nav {
+            background: var(--nav-hover);
+            color: white !important;
+            font-weight: 500;
+        }
+
+        /* Таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        table tr:hover {
+            background: rgba(0, 123, 255, 0.05);
+        }
+
+        /* Статус-бейджи */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+        }
+
+        .badge-warning {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+        }
+
+        .badge-danger {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+
+        .badge-info {
+            background: rgba(0, 123, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .lk-container {
+                gap: 20px;
+            }
+
+            .lk-sidebar {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .lk-container {
+                flex-direction: column;
+            }
+
+            .lk-sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .sidebar-card {
+                position: static;
+                max-height: none;
+            }
+
+            .user-name,
+            .user-company {
+                max-width: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-info {
+                display: none;
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .dropdown-content {
+                position: fixed;
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                border-radius: 12px 12px 0 0;
+                max-height: 60vh;
+                overflow-y: auto;
+            }
+        }
     </style>
 </head>
 <body>
     <nav>
         <ul>
-            <div style="display: flex; gap: 20px; align-items: center;">
+            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
                 <li>
                     <a href="/" class="{% if request.path == '/' %}active{% endif %}">
                         Главная
@@ -278,18 +714,89 @@
                         КП
                     </a>
                 </li>
+
+                {% if user.is_authenticated %}
+                <li>
+                    <a href="{% url 'dashboard' %}" class="{% if '/accounts/' in request.path %}active{% endif %}">
+                        Личный кабинет
+                    </a>
+                </li>
+                {% endif %}
             </div>
 
-            <li>
-                <div class="theme-switcher" id="themeToggle">
-                    <span class="theme-icon" id="themeIcon">🌙</span>
-                    <span id="themeText">Тёмная</span>
-                </div>
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+               <!-- В base.html, в навигационной панели замените блок для авторизованного пользователя -->
+            {% if user.is_authenticated %}
+            <!-- Пользователь авторизован - УПРОЩЕННЫЙ ВАРИАНТ -->
+            <li class="dropdown">
+                <details>
+                    <summary style="display: flex; align-items: center; gap: 10px; cursor: pointer;
+                                   padding: 8px 15px; border-radius: 4px; list-style: none; border: none; background: none;">
+                        <div class="user-avatar">
+                            {% if user.clientprofile.avatar %}
+                                <img src="{{ user.clientprofile.avatar.url }}" alt="{{ user.get_full_name }}"
+                                     onerror="this.style.display='none'; this.parentNode.innerHTML='{{ user.clientprofile.get_initials|default:user.username|first|upper }}';">
+                            {% else %}
+                                {{ user.clientprofile.get_initials|default:user.username|first|upper }}
+                            {% endif %}
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">{{ user.first_name|default:user.username }}</span>
+                        </div>
+                    </summary>
+                    <div class="dropdown-content" style="right: 0; left: auto; min-width: 200px;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid var(--card-border);">
+                            <strong>{{ user.first_name|default:user.username }}</strong>
+                            {% if user.clientprofile.company_name %}
+                            <div style="font-size: 12px; color: var(--muted-color); margin-top: 4px;">
+                                {{ user.clientprofile.company_name }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'dashboard' %}">Дашборд</a>
+                        <a href="{% url 'my_offers' %}">Мои КП</a>
+                        <a href="{% url 'profile_view' %}">Профиль</a>
+                        <div style="border-top: 1px solid var(--card-border); margin: 8px 0;"></div>
+                        <a href="{% url 'logout' %}" style="color: var(--danger-color);">Выйти</a>
+                    </div>
+                </details>
             </li>
+            {% else %}
+            <!-- Пользователь не авторизован -->
+            <li>
+                <a href="{% url 'login' %}" class="btn-secondary" style="padding: 8px 15px;">
+                    Войти
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'register' %}" class="btn-primary" style="padding: 8px 15px;">
+                    Регистрация
+                </a>
+            </li>
+            {% endif %}
+
+                <li>
+                    <div class="theme-switcher" id="themeToggle">
+                        <span class="theme-icon" id="themeIcon">🌙</span>
+                        <span id="themeText">Тёмная</span>
+                    </div>
+                </li>
+            </div>
         </ul>
     </nav>
 
     <div class="content">
+        <!-- Сообщения -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </div>
@@ -348,8 +855,11 @@
                     }
                     updateThemeSwitcher();
                 }
-                themeToggle.addEventListener('click', toggleTheme);
-                updateThemeSwitcher();
+
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', toggleTheme);
+                    updateThemeSwitcher();
+                }
             }
 
             function watchSystemTheme() {
@@ -367,10 +877,28 @@
                     }
                 });
             }
+
+            // Обработка ошибок загрузки изображений аватаров
+            function handleAvatarErrors() {
+                document.querySelectorAll('.user-avatar img').forEach(img => {
+                    img.onerror = function() {
+                        const parent = this.parentElement;
+                        const userName = this.alt || '';
+                        const initials = userName.split(' ').map(n => n[0]).join('').toUpperCase() || '?';
+                        parent.innerHTML = initials;
+                        parent.style.display = 'flex';
+                        parent.style.alignItems = 'center';
+                        parent.style.justifyContent = 'center';
+                        parent.style.fontWeight = 'bold';
+                    };
+                });
+            }
+
             applyThemeImmediately();
             document.addEventListener('DOMContentLoaded', function() {
                 setupThemeSwitcher();
                 watchSystemTheme();
+                handleAvatarErrors();
             });
         })();
     </script>
