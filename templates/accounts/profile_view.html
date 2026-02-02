@@ -4,168 +4,149 @@
 
 {% block content %}
 <div class="lk-container">
-    <div class="card" style="max-width: 1000px; margin: 0 auto;">
-        <!-- Шапка ЛК -->
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
-            <div style="display: flex; align-items: center; gap: 20px;">
-                <div class="lk-avatar" style="width: 80px; height: 80px; font-size: 24px;">
-                    {% if user.clientprofile.avatar %}
-                        <img src="{{ user.clientprofile.avatar.url }}" alt="{{ user.get_full_name }}">
-                    {% else %}
-                        {{ user.clientprofile.get_initials|default:user.username|first|upper }}
-                    {% endif %}
-                </div>
-                <div>
-                    <h1 style="margin: 0 0 5px;">Профиль пользователя</h1>
-                    <p style="color: var(--muted-color); margin: 0;">{{ user.get_full_name|default:user.username }}</p>
-                </div>
+    <!-- Шапка ЛК -->
+    <div class="lk-header card">
+        <div class="lk-user-info">
+            <div class="lk-avatar">
+                {% if user.clientprofile.avatar %}
+                    <img src="{{ user.clientprofile.avatar.url }}" alt="{{ user.get_full_name }}">
+                {% else %}
+                    {{ user.clientprofile.get_initials|default:user.username|first|upper }}
+                {% endif %}
             </div>
-
-            <!-- Навигация ЛК -->
-            <nav class="lk-nav-vertical" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 15px; min-width: 200px;">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-                    <li style="margin-bottom: 8px;">
-                        <a href="{% url 'dashboard' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
-                            Дашборд
-                        </a>
-                    </li>
-                    <li style="margin-bottom: 8px;">
-                        <a href="{% url 'my_offers' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
-                            Мои КП
-                        </a>
-                    </li>
-                    <li style="margin-bottom: 8px;">
-                        <a href="{% url 'profile_view' %}" class="active-nav" style="display: block; padding: 12px 16px; text-decoration: none; color: white; border-radius: 6px; background: var(--nav-hover); font-weight: 500;">
-                            Профиль
-                        </a>
-                    </li>
-                    <li style="margin-top: 20px; border-top: 1px solid var(--card-border); padding-top: 15px;">
-                        <a href="{% url 'logout' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--danger-color); border-radius: 6px; border: 1px solid var(--danger-color); text-align: center;">
-                            Выйти
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+            <div>
+                <h1 style="margin: 0 0 8px;">Профиль пользователя</h1>
+                <p class="text-light" style="margin: 0;">{{ user.get_full_name|default:user.username }}</p>
+            </div>
         </div>
 
-        <!-- Основной контент -->
-        <div style="margin-top: 30px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-                <h2 style="margin-top: 0;">Информация о профиле</h2>
-                <a href="{% url 'profile_edit' %}" class="btn-primary">
-                    Редактировать профиль
-                </a>
+        <!-- Навигация ЛК -->
+        <nav class="lk-nav-vertical">
+            <ul>
+                <li>
+                    <a href="{% url 'dashboard' %}">
+                        <span>Дашборд</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'my_offers' %}">
+                        <span>Мои КП</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'profile_view' %}" class="active-nav">
+                        <span>Профиль</span>
+                    </a>
+                </li>
+                <li style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                    <a href="{% url 'logout' %}" style="color: var(--danger-color);">
+                        <span>Выйти</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="lk-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 style="margin: 0;">Информация о профиле</h2>
+            <a href="{% url 'profile_edit' %}" class="btn-primary">
+                Редактировать профиль
+            </a>
+        </div>
+
+        <!-- Карточки с информацией -->
+        <div class="grid grid-2 mb-4">
+            <!-- Личная информация -->
+            <div class="card">
+                <h3 style="margin-top: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                    <span>Личная информация</span>
+                </h3>
+
+                <div style="display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center;">
+                    <div style="font-weight: 500; color: var(--text-light);">Имя:</div>
+                    <div>{{ user.first_name|default:"Не указано" }}</div>
+
+                    <div style="font-weight: 500; color: var(--text-light);">Фамилия:</div>
+                    <div>{{ user.last_name|default:"Не указано" }}</div>
+
+                    <div style="font-weight: 500; color: var(--text-light);">Email:</div>
+                    <div>{{ user.email|default:"Не указано" }}</div>
+
+                    <div style="font-weight: 500; color: var(--text-light);">Логин:</div>
+                    <div>{{ user.username }}</div>
+                </div>
             </div>
 
-            <!-- Карточки с информацией -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-                <!-- Личная информация -->
-                <div class="card">
-                    <h3 style="margin-top: 0; border-bottom: 1px solid var(--card-border); padding-bottom: 10px;">Личная информация</h3>
+            <!-- Информация о компании -->
+            <div class="card">
+                <h3 style="margin-top: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                    <span>🏢</span>
+                    <span>Информация о компании</span>
+                </h3>
 
-                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;">
-                        <div><strong>Имя:</strong></div>
-                        <div>{{ user.first_name|default:"Не указано" }}</div>
+                <div style="display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center;">
+                    {% if user.clientprofile.company_name %}
+                    <div style="font-weight: 500; color: var(--text-light);">Компания:</div>
+                    <div>{{ user.clientprofile.company_name }}</div>
+                    {% endif %}
 
-                        <div><strong>Фамилия:</strong></div>
-                        <div>{{ user.last_name|default:"Не указано" }}</div>
+                    {% if user.clientprofile.position %}
+                    <div style="font-weight: 500; color: var(--text-light);">Должность:</div>
+                    <div>{{ user.clientprofile.position }}</div>
+                    {% endif %}
 
-                        <div><strong>Email:</strong></div>
-                        <div>{{ user.email|default:"Не указано" }}</div>
+                    {% if user.clientprofile.phone %}
+                    <div style="font-weight: 500; color: var(--text-light);">Телефон:</div>
+                    <div>{{ user.clientprofile.phone }}</div>
+                    {% endif %}
 
-                        <div><strong>Логин:</strong></div>
-                        <div>{{ user.username }}</div>
+                    <div style="font-weight: 500; color: var(--text-light);">Дата регистрации:</div>
+                    <div>{{ user.date_joined|date:"d.m.Y H:i" }}</div>
+
+                    <div style="font-weight: 500; color: var(--text-light);">Последний вход:</div>
+                    <div>{{ user.last_login|date:"d.m.Y H:i"|default:"Еще не входил" }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Дополнительная информация -->
+        <div class="card">
+            <h3 style="margin-top: 0; margin-bottom: 20px;">Дополнительная информация</h3>
+
+            <div class="grid grid-2">
+                <div>
+                    <h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text-color);">Статистика</h4>
+                    <div style="display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center;">
+                        <div style="font-weight: 500; color: var(--text-light);">Активных КП:</div>
+                        <div><strong>0</strong></div>
+
+                        <div style="font-weight: 500; color: var(--text-light);">Завершенных заказов:</div>
+                        <div><strong>0</strong></div>
                     </div>
                 </div>
 
-                <!-- Информация о компании -->
-                <div class="card">
-                    <h3 style="margin-top: 0; border-bottom: 1px solid var(--card-border); padding-bottom: 10px;">Информация о компании</h3>
-
-                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;">
-                        {% if user.clientprofile.company_name %}
-                        <div><strong>Компания:</strong></div>
-                        <div>{{ user.clientprofile.company_name }}</div>
-                        {% endif %}
-
-                        {% if user.clientprofile.position %}
-                        <div><strong>Должность:</strong></div>
-                        <div>{{ user.clientprofile.position }}</div>
-                        {% endif %}
-
-                        {% if user.clientprofile.phone %}
-                        <div><strong>Телефон:</strong></div>
-                        <div>{{ user.clientprofile.phone }}</div>
-                        {% endif %}
-
-                        <div><strong>Дата регистрации:</strong></div>
-                        <div>{{ user.date_joined|date:"d.m.Y H:i" }}</div>
-
-                        <div><strong>Последний вход:</strong></div>
-                        <div>{{ user.last_login|date:"d.m.Y H:i"|default:"Еще не входил" }}</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Дополнительная информация -->
-            <div class="card" style="margin-top: 20px;">
-                <h3 style="margin-top: 0;">Дополнительная информация</h3>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-                    <div>
-                        <h4 style="margin-top: 0;">Статистика</h4>
-                        <p>Активных КП: <strong>0</strong></p>
-                        <p>Завершенных заказов: <strong>0</strong></p>
-                    </div>
-
-                    <div>
-                        <h4 style="margin-top: 0;">Настройки</h4>
-                        <p>Уведомления по email:
+                <div>
+                    <h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text-color);">Настройки</h4>
+                    <div style="display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center;">
+                        <div style="font-weight: 500; color: var(--text-light);">Уведомления:</div>
+                        <div>
                             <span class="badge {% if user.clientprofile.notification_email %}badge-success{% else %}badge-warning{% endif %}">
                                 {% if user.clientprofile.notification_email %}Включены{% else %}Выключены{% endif %}
                             </span>
-                        </p>
-                        <p>Профиль заполнен:
+                        </div>
+
+                        <div style="font-weight: 500; color: var(--text-light);">Профиль заполнен:</div>
+                        <div>
                             <span class="badge {% if user.clientprofile.company_name %}badge-success{% else %}badge-warning{% endif %}">
                                 {% if user.clientprofile.company_name %}Да{% else %}Нет{% endif %}
                             </span>
-                        </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-    .lk-nav-vertical a {
-        display: block;
-        padding: 12px 16px;
-        text-decoration: none;
-        color: var(--nav-text);
-        border-radius: 6px;
-        transition: all 0.2s;
-        margin-bottom: 5px;
-    }
-
-    .lk-nav-vertical a:hover {
-        background: rgba(0, 123, 255, 0.1);
-    }
-
-    .lk-nav-vertical a.active-nav {
-        background: var(--nav-hover);
-        color: white;
-        font-weight: 500;
-    }
-
-    @media (max-width: 768px) {
-        .lk-container > .card > div:first-child {
-            flex-direction: column;
-        }
-
-        .lk-nav-vertical {
-            width: 100%;
-        }
-    }
-</style>
 {% endblock %}

@@ -4,53 +4,67 @@
 
 {% block content %}
 <div style="max-width: 500px; margin: 0 auto;">
-    <div class="card">
-        <h1 style="text-align: center; margin-top: 0;">Вход в личный кабинет</h1>
-        
-        <form method="post">
+    <div class="card" style="text-align: center;">
+        <h1 style="margin-top: 0; margin-bottom: 24px;">Вход в личный кабинет</h1>
+
+        <form method="post" style="margin-bottom: 24px;">
             {% csrf_token %}
-            
+
             {% if form.errors %}
-            <div class="alert alert-error">
+            <div class="alert alert-error mb-4">
                 Неправильный логин или пароль. Пожалуйста, попробуйте снова.
             </div>
             {% endif %}
-            
+
             <div class="form-group">
-                <label class="form-label" for="{{ form.username.id_for_label }}">
-                    Логин или Email
-                </label>
+                <label class="form-label">Логин или Email</label>
                 {{ form.username }}
-                {% if form.username.errors %}
-                <div class="form-error">{{ form.username.errors }}</div>
-                {% endif %}
             </div>
-            
+
             <div class="form-group">
-                <label class="form-label" for="{{ form.password.id_for_label }}">
-                    Пароль
-                </label>
+                <label class="form-label">Пароль</label>
                 {{ form.password }}
-                {% if form.password.errors %}
-                <div class="form-error">{{ form.password.errors }}</div>
-                {% endif %}
             </div>
-            
-            <div class="form-group" style="text-align: center;">
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+
+            <div class="form-group" style="margin-top: 24px;">
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 16px; font-weight: 600;">
                     Войти
                 </button>
             </div>
         </form>
 
-        <div style="text-align: center; margin-top: 20px;">
-            <p class="text-muted">
-                <a href="{% url 'password_reset' %}">Забыли пароль?</a>
-            </p>
-            <p class="text-muted">
-                Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
-            </p>
+        <div class="card" style="background: var(--accent-light); border: none; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; margin-bottom: 12px; color: var(--accent-color);">Забыли пароль?</h4>
+            <a href="{% url 'password_reset' %}" class="btn-secondary" style="padding: 10px 24px;">
+                Восстановить пароль
+            </a>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+            <p class="text-light mb-3">Нет аккаунта?</p>
+            <a href="{% url 'register' %}" class="btn" style="background: var(--success-color); color: white; border: none; padding: 12px 32px;">
+                Зарегистрироваться
+            </a>
         </div>
     </div>
 </div>
+
+<style>
+    .form-control {
+        border-radius: 50px;
+        padding: 12px 20px;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+        color: var(--text-color);
+        font-size: 15px;
+        transition: var(--transition);
+        width: 100%;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px var(--accent-light);
+    }
+</style>
 {% endblock %}

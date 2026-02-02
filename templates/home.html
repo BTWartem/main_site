@@ -1,119 +1,146 @@
 {% extends 'base.html' %}
 
-{% block title %}Главная страница{% endblock %}
+{% block title %}Комплексные логистические решения{% endblock %}
 
 {% block content %}
-<div style="max-width: 1000px; margin: 0 auto;">
-    <!-- Приветственный блок -->
-    <div class="card" style="text-align: center; margin-bottom: 40px;">
-        <h1 style="color: var(--text-color); font-size: 32px; margin-bottom: 15px;">
-            Комплексные логистические решения
+<!-- Герой-блок -->
+<section class="mb-4">
+    <div class="card text-center">
+        <h1 class="mb-2" style="font-size: 48px; font-weight: 700; letter-spacing: -1px; line-height: 1.1;">
+            Комплексные<br><span style="color: var(--accent-color);">логистические</span> решения
         </h1>
-        <p style="color: var(--muted-color); font-size: 16px; max-width: 700px; margin: 0 auto;">
-            Профессиональные услуги в области международных перевозок, консалтинга
-            и таможенного оформления
+        <p class="text-light" style="font-size: 18px; max-width: 700px; margin: 0 auto;">
+            Профессиональные услуги в области международных перевозок,
+            таможенного оформления и логистического консалтинга
         </p>
     </div>
+</section>
 
-    <!-- Быстрые ссылки -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px;">
-        <div class="card" style="text-align: center;">
-            <div style="font-size: 48px; margin-bottom: 20px;">👥</div>
-            <h3 style="margin-top: 0; color: var(--text-color);">Наша команда</h3>
-            <p style="color: var(--muted-color); margin-bottom: 20px;">
-                Познакомьтесь с нашими специалистами
+<!-- Быстрые ссылки -->
+<section class="mb-4">
+    <div class="grid grid-3">
+        <div class="card text-center">
+            <div style="font-size: 48px; margin-bottom: 20px; color: var(--accent-color);">👥</div>
+            <h3 class="mb-1">Наша команда</h3>
+            <p class="text-light mb-2">
+                Эксперты с многолетним опытом в международной логистике
             </p>
             <a href="/companies/" class="btn-secondary">Подробнее</a>
         </div>
 
-        <div class="card" style="text-align: center;">
-            <div style="font-size: 48px; margin-bottom: 20px;">🔧</div>
-            <h3 style="margin-top: 0; color: var(--text-color);">Наши услуги</h3>
-            <p style="color: var(--muted-color); margin-bottom: 20px;">
-                Полный перечень наших услуг
+        <div class="card text-center">
+            <div style="font-size: 48px; margin-bottom: 20px; color: var(--accent-color);">🔧</div>
+            <h3 class="mb-1">Наши услуги</h3>
+            <p class="text-light mb-2">
+                Полный спектр логистических и таможенных услуг
             </p>
-            <a href="/services/" class="btn-secondary">Подробнее</a>        </div>
+            <a href="/services/" class="btn-secondary">Подробнее</a>
+        </div>
 
-        <div class="card" style="text-align: center;">
-            <div style="font-size: 48px; margin-bottom: 20px;">💰</div>
-            <h3 style="margin-top: 0; color: var(--text-color);">Коммерческие предложения</h3>
-            <p style="color: var(--muted-color); margin-bottom: 20px;">
-                Специальные условия для вашего бизнеса
+        <div class="card text-center">
+            <div style="font-size: 48px; margin-bottom: 20px; color: var(--accent-color);">💰</div>
+            <h3 class="mb-1">Коммерческие предложения</h3>
+            <p class="text-light mb-2">
+                Индивидуальные решения для вашего бизнеса
             </p>
             <a href="/offers/" class="btn-secondary">Подробнее</a>
         </div>
     </div>
+</section>
 
-    <!-- Блок для зарегистрированных пользователей -->
-    {% if user.is_authenticated %}
-    <div class="card" style="text-align: center; margin-bottom: 40px; background: rgba(0, 123, 255, 0.05); border-color: var(--accent-color);">
-        <h3 style="margin-top: 0; color: var(--text-color);">
-            Добро пожаловать в личный кабинет, {{ user.first_name }}!
-        </h3>
-        <p style="color: var(--muted-color); margin-bottom: 20px;">
-            У вас есть доступ к персонализированным коммерческим предложениям и управлению профилем
-        </p>
-        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-            <a href="{% url 'dashboard' %}" class="btn-primary">
-                Перейти в личный кабинет
-            </a>
-            <a href="{% url 'my_offers' %}" class="btn-secondary">
-                Мои КП
-            </a>
-            <a href="{% url 'profile_edit' %}" class="btn-secondary">
-                Редактировать профиль
-            </a>
+<!-- Блок для зарегистрированных пользователей -->
+{% if user.is_authenticated %}
+<section class="mb-4">
+    <div class="card" style="background: linear-gradient(135deg, var(--accent-color) 0%, rgba(58, 134, 255, 0.9) 100%); color: white; border: none;">
+        <div class="text-center">
+            <h2 class="mb-1">Добро пожаловать, {{ user.first_name }}!</h2>
+            <p class="mb-3" style="opacity: 0.9;">
+                У вас есть доступ к персонализированным коммерческим предложениям<br>
+                и инструментам управления профилем
+            </p>
+            <div class="flex items-center justify-center gap-2" style="flex-wrap: wrap;">
+                <a href="{% url 'dashboard' %}" class="btn-primary" style="background: white; color: var(--accent-color);">
+                    Личный кабинет
+                </a>
+                <a href="{% url 'my_offers' %}" class="btn-secondary" style="background: rgba(255, 255, 255, 0.1); color: white; border-color: rgba(255, 255, 255, 0.3);">
+                    Мои КП
+                </a>
+                <a href="{% url 'profile_edit' %}" class="btn-secondary" style="background: rgba(255, 255, 255, 0.1); color: white; border-color: rgba(255, 255, 255, 0.3);">
+                    Профиль
+                </a>
+            </div>
         </div>
     </div>
-    {% else %}
-    <!-- Блок для новых пользователей -->
-    <div class="card" style="text-align: center; margin-bottom: 40px; background: rgba(40, 167, 69, 0.05); border-color: var(--success-color);">
-        <h3 style="margin-top: 0; color: var(--text-color);">
-            Получите персонализированные предложения
-        </h3>
-        <p style="color: var(--muted-color); margin-bottom: 20px;">
-            Зарегистрируйтесь, чтобы получать индивидуальные коммерческие предложения,
-            отслеживать статус заявок и управлять профилем компании
-        </p>
-        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-            <a href="{% url 'register' %}" class="btn-primary" style="background: var(--success-color);">
-                Зарегистрироваться
-            </a>
-            <a href="{% url 'login' %}" class="btn-secondary">
-                Уже есть аккаунт? Войти
-            </a>
+</section>
+{% else %}
+<!-- Блок для новых пользователей -->
+<section class="mb-4">
+    <div class="card" style="background: linear-gradient(135deg, var(--success-color) 0%, rgba(16, 185, 129, 0.9) 100%); color: white; border: none;">
+        <div class="text-center">
+            <h2 class="mb-1">Получите персонализированные предложения</h2>
+            <p class="mb-3" style="opacity: 0.9;">
+                Зарегистрируйтесь для получения индивидуальных условий,<br>
+                отслеживания статуса заявок и управления профилем компании
+            </p>
+            <div class="flex items-center justify-center gap-2" style="flex-wrap: wrap;">
+                <a href="{% url 'register' %}"
+                   class="btn"
+                   style="background: transparent; color: white;
+                          border: 2px solid rgba(255, 255, 255, 0.4);">
+                    Зарегистрироваться
+                </a>
+                <a href="{% url 'login' %}"
+                   class="btn"
+                   style="background: transparent; color: white;
+                          border: 2px solid rgba(255, 255, 255, 0.4);">
+                    Уже есть аккаунт? Войти
+                </a>
+            </div>
         </div>
     </div>
-    {% endif %}
+</section>
+{% endif %}
 
-    <!-- Контактный блок -->
-    <div class="card" style="text-align: center;">
-        <h3 style="margin-top: 0; color: var(--text-color);">
-            Свяжитесь с нами
-        </h3>
-        <p style="color: var(--muted-color); margin-bottom: 20px;">
+<!-- Контактный блок -->
+<section>
+    <div class="card text-center">
+        <h2 class="mb-1">Свяжитесь с нами</h2>
+        <p class="text-light mb-3">
             Готовы обсудить ваши задачи и предложить оптимальное решение
         </p>
-        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-            <a href="mailto:info@company.com"
-               class="btn-primary">
+        <div class="flex items-center justify-center gap-2" style="flex-wrap: wrap;">
+            <a href="mailto:info.chbforwarding.com" class="btn-secondary">
                 Написать на почту
             </a>
-            <a href="tel:+78001234567"
-               class="btn-secondary">
+            <a href="tel:+78001234567" class="btn-secondary">
                 Позвонить
             </a>
         </div>
     </div>
-</div>
+</section>
 
 <style>
-    a {
-        transition: transform 0.2s;
+    /* Дополнительные стили для анимаций */
+    .card {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
-    a:hover {
-        transform: translateY(-2px);
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 </style>
 {% endblock %}
