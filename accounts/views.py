@@ -1,9 +1,8 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import login, logout, authenticate
+from django.shortcuts import render, redirect
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import IntegrityError, transaction
-from django.contrib.auth.forms import AuthenticationForm
 from .forms import UserRegisterForm, ClientProfileForm, UserUpdateForm, CustomAuthenticationForm
 from .models import ClientProfile
 
@@ -19,7 +18,6 @@ def register_view(request):
 
         if user_form.is_valid() and profile_form.is_valid():
             try:
-                # Используем транзакцию для атомарности
                 with transaction.atomic():
                     # Сохраняем пользователя
                     user = user_form.save()
@@ -35,11 +33,7 @@ def register_view(request):
                     return redirect('dashboard')
 
             except IntegrityError as e:
-                # Обработка ошибок уникальности
-                if 'unique constraint' in str(e).lower():
-                    messages.error(request, 'Пользователь с таким email или логином уже существует.')
-                else:
-                    messages.error(request, f'Произошла ошибка при регистрации: {str(e)}')
+                messages.error(request, 'Пользователь с таким email или логином уже существует.')
                 return redirect('register')
 
             except Exception as e:
@@ -67,10 +61,7 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f'Добро пожаловать, {user.first_name or user.username}!')
-
-            # Редирект на страницу, с которой пришли, или на дашборд
-            next_url = request.GET.get('next', 'dashboard')
-            return redirect(next_url)
+            return redirect('dashboard')
         else:
             messages.error(request, 'Неверный логин или пароль.')
     else:
@@ -89,15 +80,17 @@ def logout_view(request):
 @login_required
 def dashboard(request):
     """Главная страница личного кабинета"""
+    # Проверяем существование профиля безопасно
     try:
         profile = request.user.clientprofile
-    except ClientProfile.DoesNotExist:
-        # Если профиля нет - редирект на создание профиля
-        messages.warning(request, 'Пожалуйста, заполните ваш профиль.')
-        return redirect('profile_edit')
+        has_profile = True
+    except:
+        profile = None
+        has_profile = False
 
     context = {
         'profile': profile,
+        'has_profile': has_profile,
     }
     return render(request, 'accounts/dashboard.html', context)
 
@@ -107,8 +100,7 @@ def profile_view(request):
     """Просмотр профиля"""
     try:
         profile = request.user.clientprofile
-    except ClientProfile.DoesNotExist:
-        # Если профиля нет - редирект на создание
+    except:
         messages.warning(request, 'Пожалуйста, заполните ваш профиль.')
         return redirect('profile_edit')
 
@@ -118,13 +110,15 @@ def profile_view(request):
 @login_required
 def profile_edit(request):
     """Редактирование профиля"""
-    try:
-        profile = request.user.clientprofile
-        is_new = False
-    except ClientProfile.DoesNotExist:
-        # Создаем новый профиль
-        profile = ClientProfile(user=request.user)
-        is_new = True
+    # Получаем или создаем профиль
+    profile, created = ClientProfile.objects.get_or_create(
+        user=request.user,
+        defaults={
+            'company_name': '',
+            'phone': '',
+            'position': ''
+        }
+    )
 
     if request.method == 'POST':
         user_form = UserUpdateForm(request.POST, instance=request.user)
@@ -134,7 +128,7 @@ def profile_edit(request):
             user_form.save()
             profile_form.save()
 
-            if is_new:
+            if created:
                 messages.success(request, 'Профиль успешно создан!')
             else:
                 messages.success(request, 'Профиль успешно обновлен!')
@@ -149,7 +143,7 @@ def profile_edit(request):
     return render(request, 'accounts/profile_edit.html', {
         'user_form': user_form,
         'profile_form': profile_form,
-        'is_new': is_new,
+        'is_new': created,
     })
 
 
@@ -158,7 +152,7 @@ def my_offers(request):
     """Список КП пользователя"""
     try:
         profile = request.user.clientprofile
-    except ClientProfile.DoesNotExist:
+    except:
         messages.warning(request, 'Пожалуйста, заполните ваш профиль.')
         return redirect('profile_edit')
 

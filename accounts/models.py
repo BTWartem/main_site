@@ -3,12 +3,10 @@ from django.contrib.auth.models import User
 
 
 class ClientProfile(models.Model):
-    """Расширенный профиль клиента"""
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        related_name='clientprofile',
-        verbose_name='Пользователь'
+        related_name='clientprofile'
     )
     company_name = models.CharField(
         'Название компании',
@@ -73,17 +71,3 @@ class ClientProfile(models.Model):
             elif len(parts) == 1:
                 return parts[0][0].upper()
         return self.user.username[0].upper() if self.user.username else '?'
-
-    @classmethod
-    def get_or_create_profile(cls, user):
-        """Получить или создать профиль для пользователя"""
-        try:
-            return cls.objects.get(user=user)
-        except cls.DoesNotExist:
-            # Создаем пустой профиль
-            return cls.objects.create(
-                user=user,
-                company_name='',
-                phone='',
-                position=''
-            )
