@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление профиля{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="font-size: 48px; color: var(--warning-color); margin-bottom: 20px;">⚠️</div>
+            <h1 style="margin-top: 0;">Удаление профиля</h1>
+        </div>
+
+        <div class="alert alert-warning">
+            <strong>Внимание!</strong> Вы собираетесь удалить свой профиль.
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3>Что будет удалено:</h3>
+            <ul>
+                <li>Информация о компании</li>
+                <li>Номер телефона</li>
+                <li>Должность</li>
+                <li>Аватар</li>
+            </ul>
+
+            <h3>Что сохранится:</h3>
+            <ul>
+                <li>Учетная запись (логин, email, пароль)</li>
+                <li>Личные данные (имя, фамилия)</li>
+                <li>Доступ к личному кабинету</li>
+            </ul>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group" style="text-align: center;">
+                <button type="submit" class="btn btn-danger" style="padding: 12px 40px;">
+                    Да, удалить мой профиль
+                </button>
+                <a href="{% url 'profile_view' %}" class="btn-secondary" style="margin-left: 10px; padding: 12px 20px;">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

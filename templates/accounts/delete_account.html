@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление учетной записи{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="font-size: 48px; color: var(--danger-color); margin-bottom: 20px;">🗑️</div>
+            <h1 style="margin-top: 0;">Удаление учетной записи</h1>
+        </div>
+
+        <div class="alert alert-error">
+            <strong>Внимание! Это действие необратимо!</strong>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3>Будет удалено полностью:</h3>
+            <ul>
+                <li>Ваша учетная запись (логин, email, пароль)</li>
+                <li>Личные данные (имя, фамилия)</li>
+                <li>Профиль компании</li>
+                <li>Все коммерческие предложения</li>
+                <li>Доступ к личному кабинету</li>
+            </ul>
+
+            <p><strong>После удаления восстановление будет невозможно!</strong></p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Введите ваш пароль для подтверждения:</label>
+                <input type="password" name="confirm_password" class="form-control" required>
+            </div>
+
+            <div class="form-group" style="text-align: center; margin-top: 30px;">
+                <button type="submit" class="btn btn-danger" style="padding: 12px 40px;">
+                    Да, удалить мою учетную запись
+                </button>
+                <a href="{% url 'profile_view' %}" class="btn-secondary" style="margin-left: 10px; padding: 12px 20px;">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

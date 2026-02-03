@@ -26,27 +26,27 @@
                 <ul style="list-style: none; padding: 0; margin: 0;">
                     <li style="margin-bottom: 8px;">
                         <a href="{% url 'dashboard' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
-                            Дашборд
+                            📊 Дашборд
                         </a>
                     </li>
                     <li style="margin-bottom: 8px;">
                         <a href="{% url 'my_offers' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
-                            Мои КП
+                            📄 Мои КП
                         </a>
                     </li>
                     <li style="margin-bottom: 8px;">
                         <a href="{% url 'profile_view' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--nav-text); border-radius: 6px;">
-                            Профиль
+                            👤 Профиль
                         </a>
                     </li>
                     <li style="margin-bottom: 8px;">
                         <a href="{% url 'profile_edit' %}" class="active-nav" style="display: block; padding: 12px 16px; text-decoration: none; color: white; border-radius: 6px; background: var(--nav-hover); font-weight: 500;">
-                            Настройки
+                            ⚙️ Настройки
                         </a>
                     </li>
                     <li style="margin-top: 20px; border-top: 1px solid var(--card-border); padding-top: 15px;">
                         <a href="{% url 'logout' %}" style="display: block; padding: 12px 16px; text-decoration: none; color: var(--danger-color); border-radius: 6px; border: 1px solid var(--danger-color); text-align: center;">
-                            Выйти
+                            🚪 Выйти
                         </a>
                     </li>
                 </ul>
@@ -61,6 +61,25 @@
 
             <form method="post" enctype="multipart/form-data" class="card" style="margin-bottom: 30px;">
                 {% csrf_token %}
+
+                <!-- Требование пароля для сохранения изменений -->
+                {% if not is_new %}
+                <div class="alert alert-warning" style="margin-bottom: 20px;">
+                    <strong>⚠️ Для сохранения изменений требуется ввести текущий пароль</strong>
+                </div>
+                {% endif %}
+
+                <!-- Поле для ввода текущего пароля -->
+                {% if not is_new %}
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label class="form-label">Текущий пароль *</label>
+                    {{ user_form.current_password }}
+                    {% if user_form.current_password.errors %}
+                    <div class="form-error">{{ user_form.current_password.errors }}</div>
+                    {% endif %}
+                    <small class="text-muted">Введите ваш текущий пароль для подтверждения изменений</small>
+                </div>
+                {% endif %}
 
                 <!-- Логин (только для просмотра) -->
                 <div class="form-group" style="margin-bottom: 20px;">
@@ -163,8 +182,8 @@
                 <div class="card">
                     <h3 style="margin-top: 0;">Смена пароля</h3>
                     <p class="text-muted">Если вы хотите изменить пароль:</p>
-                    <a href="{% url 'password_reset' %}" class="btn-secondary">
-                        Сменить пароль
+                    <a href="{% url 'change_password' %}" class="btn-primary">
+                        🔐 Сменить пароль
                     </a>
                 </div>
 
@@ -197,6 +216,23 @@
         background: var(--nav-hover);
         color: white;
         font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid var(--card-border);
+        border-radius: 6px;
+        background: var(--card-bg);
+        color: var(--text-color);
+        font-size: 14px;
+        transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
     }
 
     @media (max-width: 768px) {

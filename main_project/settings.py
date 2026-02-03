@@ -24,7 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'accounts.apps.AccountsConfig',  # Новое приложение для ЛК
+    'accounts.apps.AccountsConfig',
     'companies',
     'services',
     'commercial_offers',
@@ -34,7 +34,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
+    #'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -148,9 +148,39 @@ MESSAGE_TAGS = {
     messages.ERROR: 'alert-danger',
 }
 
+
+# settings.py - добавьте
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.yandex.ru'  # или другой SMTP сервер
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'artemrad@yandex.ru'
+EMAIL_HOST_PASSWORD = 'lvdlfoqacctebwwf'
+DEFAULT_FROM_EMAIL = 'artemrad@yandex.ru'
+
+# Или для тестирования (письма выводятся в консоль):
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
 # Дополнительные настройки
 SESSION_COOKIE_AGE = 1209600  # 2 недели в секундах
 SESSION_SAVE_EVERY_REQUEST = True  # Обновлять сессию при каждом запросе
+
+AUTHENTICATION_BACKENDS = [
+    'accounts.backends.EmailOrUsernameModelBackend',  # наш кастомный бэкенд
+    'django.contrib.auth.backends.ModelBackend',      # стандартный бэкенд (на всякий случай)
+]
+
+# Настройки CSRF для разработки
+CSRF_TRUSTED_ORIGINS = [
+    'http://127.0.0.1:8000',
+    'http://localhost:8000',
+]
+
+# Для отладки можно временно добавить (убрать после тестирования)
+if DEBUG:
+    import os
+    os.environ['DJANGO_SETTINGS_MODULE'] = 'main_project.settings'
 
 # Для продакшена добавьте:
 """

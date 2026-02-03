@@ -1,10 +1,41 @@
+# accounts/views.py
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import IntegrityError, transaction
-from .forms import UserRegisterForm, ClientProfileForm, UserUpdateForm, CustomAuthenticationForm
+from django.contrib.auth.views import PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, \
+    PasswordResetCompleteView
+
+from .forms import (
+    UserRegisterForm,
+    ClientProfileForm,
+    UserUpdateForm,
+    CustomAuthenticationForm,
+    CustomPasswordChangeForm,
+    CustomPasswordResetForm
+)
 from .models import ClientProfile
+
+
+# Custom views for password reset
+class CustomPasswordResetView(PasswordResetView):
+    form_class = CustomPasswordResetForm
+    template_name = 'accounts/password_reset.html'
+    email_template_name = 'accounts/password_reset_email.html'
+    subject_template_name = 'accounts/password_reset_subject.txt'
+
+
+class CustomPasswordResetDoneView(PasswordResetDoneView):
+    template_name = 'accounts/password_reset_done.html'
+
+
+class CustomPasswordResetConfirmView(PasswordResetConfirmView):
+    template_name = 'accounts/password_reset_confirm.html'
+
+
+class CustomPasswordResetCompleteView(PasswordResetCompleteView):
+    template_name = 'accounts/password_reset_complete.html'
 
 
 def register_view(request):
@@ -56,14 +87,26 @@ def login_view(request):
         return redirect('dashboard')
 
     if request.method == 'POST':
-        form = CustomAuthenticationForm(request, data=request.POST)
-        if form.is_valid():
-            user = form.get_user()
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        # Используем кастомный бэкенд для аутентификации
+        from .backends import EmailOrUsernameModelBackend
+        backend = EmailOrUsernameModelBackend()
+        user = backend.authenticate(request, username=username, password=password)
+
+        if user is not None:
+            # Устанавливаем бэкенд и логиним
+            user.backend = 'accounts.backends.EmailOrUsernameModelBackend'
             login(request, user)
             messages.success(request, f'Добро пожаловать, {user.first_name or user.username}!')
-            return redirect('dashboard')
+
+            # Редирект на следующую страницу или дашборд
+            next_url = request.GET.get('next', 'dashboard')
+            return redirect(next_url)
         else:
-            messages.error(request, 'Неверный логин или пароль.')
+            messages.error(request, 'Неверный логин/email или пароль.')
+            form = CustomAuthenticationForm(request)
     else:
         form = CustomAuthenticationForm(request)
 
@@ -121,23 +164,26 @@ def profile_edit(request):
     )
 
     if request.method == 'POST':
-        user_form = UserUpdateForm(request.POST, instance=request.user)
+        user_form = UserUpdateForm(request.POST, instance=request.user, user=request.user)
         profile_form = ClientProfileForm(request.POST, request.FILES, instance=profile)
 
         if user_form.is_valid() and profile_form.is_valid():
-            user_form.save()
+            # Сохраняем профиль всегда
             profile_form.save()
 
-            if created:
-                messages.success(request, 'Профиль успешно создан!')
-            else:
+            # Сохраняем пользователя только если введен правильный пароль
+            if user_form.cleaned_data.get('current_password'):
+                user = user_form.save()
                 messages.success(request, 'Профиль успешно обновлен!')
-
-            return redirect('profile_view')
+                return redirect('profile_view')
+            else:
+                # Если пароль не введен, сохраняем только профиль
+                messages.warning(request, 'Профиль обновлен, но личные данные не изменены (требуется пароль).')
+                return redirect('profile_view')
         else:
             messages.error(request, 'Пожалуйста, исправьте ошибки в форме.')
     else:
-        user_form = UserUpdateForm(instance=request.user)
+        user_form = UserUpdateForm(instance=request.user, user=request.user)
         profile_form = ClientProfileForm(instance=profile)
 
     return render(request, 'accounts/profile_edit.html', {
@@ -170,3 +216,70 @@ def offer_detail(request, pk):
     """Детальная страница КП"""
     # Заглушка
     return render(request, 'accounts/offers/detail.html', {})
+
+
+@login_required
+def change_password(request):
+    """Смена пароля"""
+    if request.method == 'POST':
+        form = CustomPasswordChangeForm(request.user, request.POST)
+        if form.is_valid():
+            user = form.save()
+            # Обновляем сессию, чтобы пользователь не разлогинился
+            update_session_auth_hash(request, user)
+            messages.success(request, 'Пароль успешно изменен!')
+            return redirect('profile_edit')
+        else:
+            messages.error(request, 'Пожалуйста, исправьте ошибки.')
+    else:
+        form = CustomPasswordChangeForm(request.user)
+
+    return render(request, 'accounts/change_password.html', {'form': form})
+
+
+# accounts/views.py - добавляем новые функции
+@login_required
+def delete_profile(request):
+    """Удаление профиля пользователя (только профиль, не пользователя)"""
+    if request.method == 'POST':
+        try:
+            profile = request.user.clientprofile
+            user_id = request.user.id
+            username = request.user.username
+
+            # Удаляем профиль
+            profile.delete()
+
+            # Выходим из системы
+            logout(request)
+
+            messages.success(request, f'Ваш профиль успешно удален. Вы можете зарегистрироваться снова.')
+            return redirect('home')
+        except:
+            messages.error(request, 'Ошибка при удалении профиля.')
+            return redirect('profile_view')
+
+    return render(request, 'accounts/delete_profile.html')
+
+
+@login_required
+def delete_account(request):
+    """Полное удаление учетной записи (пользователь + профиль)"""
+    if request.method == 'POST':
+        try:
+            user = request.user
+            username = user.username
+
+            # Выходим из системы
+            logout(request)
+
+            # Удаляем пользователя (профиль удалится автоматически из-за on_delete=CASCADE)
+            user.delete()
+
+            messages.success(request, f'Ваша учетная запись {username} полностью удалена.')
+            return redirect('home')
+        except Exception as e:
+            messages.error(request, f'Ошибка при удалении учетной записи: {str(e)}')
+            return redirect('profile_view')
+
+    return render(request, 'accounts/delete_account.html')
